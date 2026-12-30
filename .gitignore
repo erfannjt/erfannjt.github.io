@@ -1,0 +1,6 @@
+.DS_Store
+private/
+drafts/
+*.tex
+*.aux
+*.log

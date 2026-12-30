@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erfan Nejati | Rotman School of Management, University of Toronto</title>
+  <meta name="description" content="Erfan Nejati is a PhD candidate in Operations Management and Statistics at the Rotman School of Management, University of Toronto. He studies how people respond when AI joins their work, and how operational policies can respond in turn.">
+  <link rel="canonical" href="https://erfannjt.github.io/">
+  <link rel="icon" href="images/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/icon-iphone.png">
+  <link rel="preload" href="fonts/stix-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Preview card shown when the link is shared -->
+  <meta property="og:site_name" content="Erfan Nejati">
+  <meta property="og:title" content="Erfan Nejati">
+  <meta property="og:description" content="PhD candidate in Operations Management and Statistics, Rotman School of Management, University of Toronto.">
+  <meta property="og:url" content="https://erfannjt.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://erfannjt.github.io/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- For search engines: whose page this is, and which profiles belong to the same person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Erfan Nejati", "url": "https://erfannjt.github.io/" },
+      {
+        "@type": "ProfilePage",
+        "url": "https://erfannjt.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Erfan Nejati",
+          "alternateName": "erfannjt",
+          "url": "https://erfannjt.github.io/",
+          "image": "https://erfannjt.github.io/images/erfan.jpg",
+          "jobTitle": "PhD candidate in Operations Management and Statistics",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Rotman School of Management, University of Toronto",
+            "url": "https://www.rotman.utoronto.ca/"
+          },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "University of Tehran" },
+            { "@type": "CollegeOrUniversity", "name": "Iran University of Science and Technology" }
+          ],
+          "sameAs": [
+            "https://scholar.google.com/citations?user=bclPlngAAAAJ",
+            "https://www.linkedin.com/in/erfannejati/",
+            "https://orcid.org/0000-0002-9032-4206",
+            "https://github.com/erfannjt",
+            "https://www.youtube.com/@erfannjt"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- The page opens in a brief view, with only the names of the PhD papers. "Opening view" at the end of this file shows the rest.
+       Someone who follows a link to a section, or reloads further down, gets the full page at once. -->
+  <script>
+    if (["", "#top"].includes(location.hash) && !history.state?.below && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.documentElement.classList.add("brief");
+  </script>
+</head>
+<body>
+
+<!-- ========== Top bar ========== -->
+<header class="bar">
+  <!-- A greeting while the banner shows the name, and the name once the banner has scrolled away -->
+  <a class="name" href="#top" aria-label="Erfan Nejati, back to the top"><span>Erfan Nejati</span><span class="hello" lang="en">Hello</span></a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="files/cv.pdf">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ========== Introduction ========== -->
+<section class="banner intro">
+  <canvas class="art" aria-hidden="true"></canvas>
+  <div>
+    <h1>Erfan Nejati</h1>
+    <p>I study how people respond when AI joins their work, and how operational policies can respond in turn.</p>
+    <p>I am a third-year PhD candidate in Operations Management and Statistics at the Rotman School of Management, University of Toronto.</p>
+    <p class="buttons">
+      <a class="button" href="files/cv.pdf">Read my CV</a>
+      <a class="button line email" href="#contact">Email me</a>
+    </p>
+  </div>
+  <img src="images/erfan-cutout.webp" width="776" height="728" alt="Portrait of Erfan Nejati">
+</section>
+
+<!-- ========== Research ========== -->
+<section class="band" id="research">
+  <h2>Research</h2>
+
+  <!-- PhD papers, the most important first -->
+  <article class="paper">
+    <div class="paper-text">
+      <h3>AI Co-Creation</h3>
+      <p class="meta">With Ming Hu and Yannan Jin<br>Submitted to <i>Management Science</i>, 2026</p>
+      <p>In co-creation, a human user works with AI on a creative task, such as making a social media video that goes viral. The human thinks harder when the AI is much stronger or much weaker, and less when the two are about equal. In either case, AI can lower the chance of success. Hallucination can help: the AI fills in what the human overlooked, so human effort goes further. The chart sorts creative tasks into four environments. AI helps most when a task is hard for the human but easy for the AI, so adopting AI is a matching problem.</p>
+      <p><a class="link" href="https://ssrn.com/abstract=6554898">Read the paper on SSRN</a></p>
+    </div>
+
+    <!-- The two-by-two from the paper. The darker the blue, the more often AI improves success.
+         Gold marks the riskiest case.
+         Pointing at a card swaps its text for an example, and the caption shows below. -->
+    <figure class="matrix">
+      <div class="grid">
+        <span class="col">Easy for AI</span>
+        <span class="col">Hard for AI</span>
+        <span class="row">Hard for Human</span>
+        <span class="row">Easy for Human</span>
+        <div class="strong" tabindex="0">
+          <h4>Hard for Human, Easy for AI</h4>
+          <p>Effort usually rises.<br>Success usually improves.</p>
+          <p class="eg"><span>For example,<br>a small-business owner's campaign video or flyer</span></p>
+        </div>
+        <div class="risky" tabindex="0">
+          <h4>Hard for Both</h4>
+          <p>Effort usually falls.<br>Success rarely improves.</p>
+          <p class="flag">The riskiest case</p>
+          <p class="eg"><span>For example,<br>scientific discovery or novel art</span></p>
+        </div>
+        <div class="medium" tabindex="0">
+          <h4>Easy for Both</h4>
+          <p>Effort usually falls.<br>Success sometimes improves.</p>
+          <p class="eg"><span>For example,<br>a routine product clip or class presentation slides</span></p>
+        </div>
+        <div class="weak" tabindex="0">
+          <h4>Easy for Human, Hard for AI</h4>
+          <p>Effort usually rises.<br>Success rarely improves.</p>
+          <p class="eg"><span>For example,<br>highly specialized research or a video built on local humour</span></p>
+        </div>
+      </div>
+      <figcaption>When AI joins a creative task, compared with working alone.</figcaption>
+    </figure>
+    <button class="details" type="button">Hide details</button>
+  </article>
+
+  <!-- Other Publications, newest first -->
+  <div class="publications">
+    <h3>Other Publications</h3>
+    <ol>
+      <li>
+        <a href="https://doi.org/10.1016/j.cie.2024.110507">A machine learning-based simulation metamodeling method for dynamic scheduling in smart manufacturing systems</a>
+        <span>With E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
+        <span class="journal"><i>Computers &amp; Industrial Engineering</i>, 2024</span>
+      </li>
+      <li>
+        <a href="https://doi.org/10.1016/j.cor.2023.106508">A simulation optimization framework to solve stochastic flexible job-shop scheduling problems–Case: Semiconductor manufacturing</a>
+        <span>With E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
+        <span class="journal"><i>Computers &amp; Operations Research</i>, 2024</span>
+      </li>
+      <li>
+        <a href="https://doi.org/10.1016/j.eswa.2023.120983">Developing a supervised learning-based simulation method as a decision support tool for rebalancing problems in bike-sharing systems</a>
+        <span>With A. Maleki, A. Aghsami and F. Jolai</span>
+        <span class="journal"><i>Expert Systems with Applications</i>, 2023</span>
+      </li>
+      <li>
+        <a href="https://doi.org/10.1080/17509653.2022.2055672">A dynamic multi-objective green supply chain network design for perishable products in uncertain environments: The coffee industry</a>
+        <span>With S. A. Torabzadeh, A. Aghsami and M. Rabbani</span>
+        <span class="journal"><i title="International Journal of Management Science and Engineering Management">Internat. J. Management Sci. Engineering Management</i>, 2022</span>
+      </li>
+      <li>
+        <a href="https://doi.org/10.1371/journal.pone.0239297">A multi-criteria decision-making approach to compare types of classroom furniture, considering anthropometric mismatches of students</a>
+        <span>With P. Khoshabi, S. F. Ahmadi, A. Chegini, A. Makui and R. Ghousi</span>
+        <span class="journal"><i>PLOS ONE</i>, 2020</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Teaching ========== -->
+<section class="band" id="teaching">
+  <h2>Teaching</h2>
+  <p class="lead">I have been a teaching assistant at the University of Toronto since January 2025, in MBA, MMGT, MMA and undergraduate courses. I also run a <a href="https://www.youtube.com/@erfannjt">YouTube channel</a> on operations <span class="together">management and simulation.</span></p>
+
+  <h3>Teaching Assistant</h3>
+  <div class="courses">
+    <div>
+      <h4>Rotman Commerce</h4>
+      <p>Operations Management <span>Summer and Fall 2026</span></p>
+      <h4>MBA</h4>
+      <p>Operations Management <span>Fall 2025, 2026</span></p>
+      <h4>MMGT</h4>
+      <p>Operations Management <span>Fall 2026</span></p>
+    </div>
+    <div>
+      <h4>MMA</h4>
+      <p>Service Analytics <span>Winter 2026</span></p>
+      <p>Supply Chain Management and Logistics <span>Winter 2025, 2026</span></p>
+      <p>AI and Deep Learning Tools <span>Fall 2025</span></p>
+      <p>Practicum Projects <span>Winter 2025, 2026</span></p>
+    </div>
+    <div>
+      <h4>Engineering</h4>
+      <p>System Modelling and Simulation <span>Fall 2025, 2026</span></p>
+      <p>Metaheuristics and Applications <span>Winter 2023</span></p>
+      <p>Mathematical Optimization <span>Fall 2022</span></p>
+      <p>Engineering Statistics <span>Winter and Fall 2019</span></p>
+      <p>Accounting and Cost Analysis <span>Fall 2018, Winter and Fall 2019</span></p>
+    </div>
+  </div>
+
+  <h3>On YouTube</h3>
+  <div class="videos">
+    <a href="https://www.youtube.com/watch?v=exdwW8_ePHU">
+      <div class="thumb"><img src="images/newsvendor-no-math.jpg" width="960" height="540" alt="" loading="lazy"></div>
+      <strong>The newsvendor problem, no math</strong>
+      <span>Why the average is rarely the right order</span>
+      <span>9-minute video</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=BwipN2HP-o8">
+      <div class="thumb"><img src="images/newsvendor-mba.jpg" width="960" height="540" alt="" loading="lazy"></div>
+      <strong>The newsvendor problem for MBAs</strong>
+      <span>The same jerseys, now with the critical fractile</span>
+      <span>13-minute video</span>
+    </a>
+    <a href="https://www.youtube.com/playlist?list=PLXOilcGs_SAk">
+      <div class="thumb"><img src="images/simpy.jpg" width="854" height="480" alt="" loading="lazy"></div>
+      <strong>Simulation in Python with SimPy</strong>
+      <span>From one ATM to a hot dog stand at lunch</span>
+      <span>Playlist of 9 tutorials</span>
+    </a>
+  </div>
+</section>
+
+<!-- ========== Before the PhD ========== -->
+<section class="band before">
+  <h2>Before the PhD</h2>
+  <div>
+    <p>I have an MSc in Industrial Engineering from the University of Tehran and a BSc from Iran University of Science and Technology, where I ranked first in my graduating class.</p>
+    <p>I joined Active Cleaners, an online laundry and dry cleaning company in Tehran, as a business analyst when the company was just starting out. My part was to design the process for its factory, which was modern and the first of its kind in Iran. With RFID tracking laundry and deliveries in real time, the factory could handle more than 3,000 items a day.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== Contact ========== -->
+<footer class="banner contact" id="contact">
+  <canvas class="art" aria-hidden="true"></canvas>
+  <h2>Contact</h2>
+  <ul class="profiles">
+    <li><a class="email" href="#contact"><img src="images/icons/email.svg" alt="">Email</a></li>
+    <li><a href="https://scholar.google.com/citations?user=bclPlngAAAAJ&amp;hl=en"><img src="images/icons/scholar.svg" alt="">Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/erfannejati/"><img src="images/icons/linkedin.svg" alt="">LinkedIn</a></li>
+    <li><a href="https://www.youtube.com/@erfannjt"><img src="images/icons/youtube.svg" alt="">YouTube</a></li>
+    <li><a href="https://github.com/erfannjt"><img src="images/icons/github.svg" alt="">GitHub</a></li>
+    <li><a href="https://orcid.org/0000-0002-9032-4206"><img src="images/icons/orcid.svg" alt="">ORCID</a></li>
+  </ul>
+</footer>
+<p class="rights">© 2026 Erfan Nejati. All rights reserved, including the design of this website.</p>
+
+<script src="banner.js"></script>
+
+<!-- Opening view: a paper unfolds when its title reaches the middle of the window, where all of it fits on the screen.
+     The text comes in from the left and the figure from the right. After that the paper stays open.
+     Only a click closes it, on "Hide details" or on the title or authors. The button then reads "Show details". A click on a closed paper opens it. -->
+<script>
+  const unfoldAt = 0.5;   // where the title is in the window: 0 is the top edge, 1 the bottom edge
+  const glideTime = { "#research": 1000, "#teaching": 1400, "#contact": 1600 };   // how long the menu takes to scroll there, in milliseconds
+  const glideEasing = "cubic-bezier(.3, 0, .2, 1)";                               // starts and stops gently
+  const unfold = { duration: 400, easing: "cubic-bezier(.2, .6, .2, 1)" };        // when someone reaches or clicks a paper
+  const fold = { duration: 300, easing: "cubic-bezier(.4, 0, .4, 1)" };
+  const fast = 2, catchTime = 350;   // a scroll faster than 2 pixels per millisecond is held at the papers for 350 milliseconds
+  const page = document.documentElement;
+  const papers = [...document.querySelectorAll(".paper")];
+  const isOpen = (paper) => paper.classList.contains("open");
+  const spacing = (block) => {
+    const { height, marginTop, paddingTop } = getComputedStyle(block);
+    return { height, marginTop, paddingTop };
+  };
+  const clicked = new Map();   // the papers someone has clicked, and whether each should be open
+  const missed = new Set();    // the papers that went by too fast to be seen
+  let moving = false, gliding = 0, goingDown = false, lastY = scrollY, lastTime = 0, startTime = 0, lastInput = -1000, soon, later;
+
+  // Remembers where the reader is and which papers are open, for a refresh or the Back button
+  function remember() {
+    clearTimeout(later);
+    later = setTimeout(() => history.replaceState({ below: scrollY > 40, open: papers.map(isOpen) }, ""), 200);
+  }
+
+  // Opens or closes the papers in the list, all at the same time. Without a pace it happens at once.
+  function change(list, opening, pace) {
+    list = list.filter((paper) => isOpen(paper) !== opening);
+    if (!list.length) return;
+    const blocks = [...new Set(list.flatMap((paper) => [paper, paper.nextElementSibling]))], before = blocks.map(spacing);
+    for (const paper of list) {
+      paper.classList.toggle("open", opening);
+      paper.classList.toggle("closed", !opening);   // closed by a click; a paper nobody has reached yet is neither open nor closed
+      paper.querySelector(".details").textContent = opening ? "Hide details" : "Show details";
+    }
+    remember();
+    if (!pace) return;
+
+    const after = blocks.map(spacing), far = Math.min(innerWidth * 0.15, 160);
+    pace = { ...pace, fill: "both" };
+    moving = true;
+    const moves = blocks.map((block, i) => block.animate([before[i], after[i]], pace));
+    for (const paper of list) {
+      paper.classList.add("open", "unfolding");
+      for (const part of paper.querySelectorAll(".paper-text > p:not(.meta), figure")) {
+        const side = part.tagName === "FIGURE" ? far : -far;
+        const steps = [{ opacity: 0, transform: `translateX(${side}px)` }, { opacity: 1, transform: "none" }];
+        moves.push(part.animate(opening ? steps : steps.reverse(), pace));
+      }
+    }
+    Promise.allSettled(moves.map((move) => move.finished)).then(() => {
+      for (const paper of list) {
+        paper.classList.toggle("open", opening);
+        paper.classList.remove("unfolding");
+      }
+      moves.forEach((move) => move.cancel());
+      moving = false;
+      update();
+    });
+  }
+
+  const waiting = () => papers.filter((paper) => !isOpen(paper) && !clicked.has(paper));
+
+  // Does what the last click asked for, or else unfolds the next paper if it has been reached
+  function update() {
+    if (moving || gliding) return;
+    for (const [paper, opening] of clicked) if (isOpen(paper) !== opening) return change([paper], opening, opening ? unfold : fold);
+    if (scrollY <= 40) return;
+    for (const paper of waiting()) {
+      const { top, bottom } = paper.querySelector("h3").getBoundingClientRect();
+      if (top < 64) missed.add(paper);   // it went by unseen, so it unfolds when the reader comes back up
+      else if ((goingDown || missed.has(paper)) && (top + bottom) / 2 <= innerHeight * unfoldAt) return change([paper], true, unfold);
+    }
+  }
+
+  // Moves the page to a place while the papers in the list unfold, both with the same rhythm
+  function travel(place, list, pace, unfoldTime, arrived) {
+    const from = scrollY, clock = page.animate(null, { ...pace, fill: "forwards" });   // moves nothing, only keeps time
+    const step = () => {
+      const part = clock.effect.getComputedTiming().progress ?? 0;           // from 0 to 1
+      const to = Math.min(place(from), page.scrollHeight - innerHeight);     // changes while the papers unfold
+      scrollTo({ top: from + (to - from) * part, behavior: "instant" });
+      if (list.length && !moving && list[0].getBoundingClientRect().top < innerHeight * 0.9) change(list.splice(0), true, { ...pace, duration: unfoldTime });
+      if (clock.playState !== "finished") gliding = requestAnimationFrame(step);
+      else { gliding = 0; clock.cancel(); arrived(); update(); }
+    };
+    cancelAnimationFrame(gliding);
+    gliding = requestAnimationFrame(step);
+  }
+  // The menu scrolls more slowly than the browser would, so that the papers can unfold on the way
+  function glide(hash) {
+    const target = document.querySelector(hash);
+    travel(() => target.getBoundingClientRect().top + scrollY - 72,          // 72 leaves room for the top bar
+      waiting(), { duration: glideTime[hash], easing: glideEasing }, 600, () => { location.hash = hash; });
+  }
+  // A very fast scroll would fly past the papers. The page catches it once, shows them quickly, and lets the rest of the scroll go on.
+  function catchScroll(list) {
+    const first = list[0];
+    page.classList.add("held");
+    travel((from) => {
+      const top = first.getBoundingClientRect().top + scrollY;
+      return Math.max(top - innerHeight / 4, Math.min(from, top - 80));      // the first of them near the top of the window
+    }, list, { ...unfold, duration: catchTime }, catchTime - 50, () => page.classList.remove("held"));
+  }
+  function stopGliding() {
+    if (!gliding || page.classList.contains("held")) return;
+    cancelAnimationFrame(gliding);
+    gliding = 0;
+    update();
+  }
+  function openAll(list = papers) {
+    goingDown = false;
+    for (const paper of list) if (clicked.has(paper)) clicked.set(paper, true);
+    change(list, true);
+  }
+
+  if (!page.classList.contains("brief") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {   // the page started with everything open
+    const before = history.state?.open;                    // after a refresh: the papers as the reader left them
+    openAll(papers.filter((paper, i) => before?.[i] ?? true));
+    page.classList.add("brief");
+  }
+  if (page.classList.contains("brief")) {
+    addEventListener("scroll", () => {
+      const now = performance.now(), speed = (scrollY - lastY) / Math.min(Math.max(now - lastTime, 8), 50);
+      remember();
+      if (now - lastTime > 150) startTime = now;
+      goingDown = scrollY > lastY;
+      lastY = scrollY;
+      lastTime = now;
+      const byHand = now - lastInput < 1000;   // with a wheel, trackpad or finger; the End key and the scrollbar are left alone
+      if (speed > fast && byHand && !moving && !gliding) {
+        const near = waiting().filter((paper) => Math.abs(paper.getBoundingClientRect().top - innerHeight * 0.4) < innerHeight * 0.6);
+        if (near.length) return catchScroll(near);
+      }
+      clearTimeout(soon);
+      if (now - startTime > 100) update();
+      else soon = setTimeout(update, 100);   // the first moments tell whether this is a fast scroll
+    }, { passive: true });
+    for (const type of ["wheel", "touchmove"]) addEventListener(type, () => { lastInput = performance.now(); }, { passive: true });
+    addEventListener("keydown", (event) => {
+      if (event.key === "Tab") openAll(waiting());
+      if (event.key === "f" && (event.metaKey || event.ctrlKey)) openAll();   // so that searching the page finds everything
+    });
+    addEventListener("click", (event) => {
+      const link = event.target.closest("nav a")?.hash;
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;   // opens in a new tab or window
+      if (!link || !(link in glideTime)) return;
+      event.preventDefault();
+      glide(link);
+    }, true);
+    addEventListener("wheel", (event) => { if (Math.abs(event.deltaY) > 4) stopGliding(); }, { passive: true });   // the visitor takes over
+    for (const type of ["touchstart", "pointerdown", "keydown"]) addEventListener(type, stopGliding, { passive: true });
+    for (const paper of papers) paper.addEventListener("click", (event) => {   // on the paper itself: phones ignore taps on plain text otherwise
+      const button = event.target.closest(".details");
+      if (paper.classList.contains("unfolding") || (!button && !getSelection().isCollapsed)) return;   // selecting text is not a click
+      if (isOpen(paper) && !button && !event.target.closest("h3, .meta")) return;
+      clicked.set(paper, !isOpen(paper));
+      goingDown = false;
+      update();
+      paper.querySelector("h3").scrollIntoView({ block: "nearest", behavior: "smooth" });   // if the title has scrolled away, bring it back
+    });
+  }
+  addEventListener("load", () => setTimeout(() => page.classList.add("smooth"), 500));   // smooth scrolling only starts here, so that a refresh does not scroll down from the top
+</script>
+
+<!-- The greeting in the top bar changes language every few seconds while the banner is in view. -->
+<script>
+  const greetings = [["en", "Hello"], ["fr", "Bonjour"], ["fa", "سلام"], ["zh", "你好"], ["es", "Hola"], ["hi", "नमस्ते"], ["it", "Ciao"], ["ko", "안녕하세요"]];
+  const seconds = 3;
+  const bar = document.querySelector(".bar .name"), hello = bar.querySelector(".hello");
+  let turn = 0;
+  document.fonts.load("450 20px Vazirmatn", "سلام");   // ready before the Persian greeting appears
+  new IntersectionObserver(([title]) => bar.classList.toggle("scrolled", !title.isIntersecting), { rootMargin: "-64px 0px 0px" })
+    .observe(document.querySelector("h1"));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    if (bar.classList.contains("scrolled") || hello.classList.contains("buzzing") || document.hidden) return;
+    bar.classList.add("changing");                       // fades out, then comes back in the next language
+    setTimeout(() => {
+      [hello.lang, hello.textContent] = greetings[++turn % greetings.length];
+      bar.classList.remove("changing");
+    }, 400);
+  }, seconds * 1000);
+
+  // Three quick clicks on the greeting make it grow and buzz, with an exclamation mark
+  let clicks = 0, lastClick = 0;
+  bar.addEventListener("click", ({ timeStamp }) => {
+    clicks = timeStamp - lastClick < 1000 ? clicks + 1 : 1;
+    lastClick = timeStamp;
+    if (clicks < 3 || bar.classList.contains("scrolled") || hello.classList.contains("buzzing") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clicks = 0;
+    hello.classList.add("buzzing");   // adds the exclamation mark
+    const duration = 1200, word = hello.getBoundingClientRect();
+    const room = document.querySelector(".bar nav").getBoundingClientRect().left - word.left - 8;   // up to the menu
+    const size = Math.max(1, Math.min(1.6, room / word.width));
+    const left = "translateX(-2px) rotate(-2.5deg)", right = "translateX(2px) rotate(2.5deg)";
+    hello.animate({ transform: ["none", left, right, "none"] }, { duration: 80, iterations: duration / 80 });
+    hello.animate({ scale: [1, size, size, 1], offset: [0, 0.15, 0.85, 1], easing: "ease-in-out" }, duration)
+      .finished.finally(() => hello.classList.remove("buzzing"));
+    navigator.vibrate?.(duration);   // Android phones buzz too
+  });
+</script>
+
+<!-- The email address is put together only when someone clicks, so that crawlers cannot collect it. -->
+<script>
+  const parts = ["e.nejati", "rotman.utoronto.ca"];
+  for (const link of document.querySelectorAll(".email")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const address = parts.join("@");
+      const link = document.querySelector("#contact .email");
+      link.lastChild.textContent = address;
+      link.closest(".profiles").classList.add("shown");
+      location.href = "mailto:" + address;
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+/* Erfan Nejati, personal website.
+   Colours, 8px spacing and square corners follow IBM's Carbon design language.
+   The font is STIX Two Text, a Times design made for scientific publishing. */
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-display: swap; src: url(fonts/stix-regular.woff2) format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 600; font-display: swap; src: url(fonts/stix-semibold.woff2) format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/stix-italic.woff2) format("woff2"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 450; font-display: swap; src: url(fonts/vazirmatn.woff2) format("woff2"); }   /* the Persian greeting */
+
+/* ---------- Colours and sizes: change them here ---------- */
+:root {
+  --page: 1000px;          /* width of the centred column */
+  --blue: #12308a;         /* the dark blue of the banner, for charts and links */
+  --blue-mid: #b4c1e6;
+  --blue-pale: #eef1fa;
+  --beige: #f2bf85;        /* the gold of the banner, for the riskiest case */
+  --beige-pale: #fae3c6;
+  --black: #161616;        /* Gray 100 */
+  --gray: #525252;         /* Gray 70 */
+  --gray-light: #767676;   /* for "Hide details"; any lighter is hard to read */
+  --line: #e0e0e0;         /* Gray 20 */
+  --navy: #0b1533;         /* darkest colour of the banner */
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { scrollbar-gutter: stable; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+html.smooth { scroll-behavior: smooth; }
+body { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 0 24px; background: #fff; color: var(--black); font: 400 18px/1.5 "STIX Two Text", "Times New Roman", Times, serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--blue); }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+ul, ol { list-style: none; padding: 0; }
+p, li { text-align: justify; hyphens: auto; hyphenate-limit-chars: 8 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+
+h1, h2 { font-weight: 400; font-size: 40px; line-height: 1.2; }
+h3 { font-weight: 600; font-size: 26px; line-height: 1.3; }
+h4 { font-weight: 600; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.lead { font-size: 22px; line-height: 1.45; hyphens: manual; }
+
+/* ---------- Top bar ---------- */
+.bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; height: 64px; padding: 0 12px; line-height: 64px; background: #fff; }   /* 12px in: where the banner's rounded corners end */
+.bar a { text-decoration: none; }
+.bar .name { display: grid; font-weight: 600; font-size: 20px; white-space: nowrap; }
+.name span { grid-area: 1 / 1; transition: opacity .4s; }   /* the name and the greeting share one spot; only one shows */
+.hello { position: relative; justify-self: start; transform-origin: left; -webkit-user-select: none; user-select: none; touch-action: manipulation; }   /* quick clicks neither select it nor zoom in */
+.hello.buzzing::after { content: "!"; }
+.hello.buzzing:lang(zh)::after { content: "！"; }
+.hello.buzzing:lang(es)::before { content: "¡"; }
+.hello:lang(fa) { direction: rtl; font-family: "Vazirmatn", sans-serif; font-size: 1.15em; font-weight: 450; }   /* Persian letters look smaller and bolder than the others at the same settings */
+.name:not(.scrolled) span:not(.hello), .name:is(.scrolled, .changing) .hello { opacity: 0; }
+.bar nav { display: flex; gap: 32px; }
+
+/* ---------- Banners: the introduction and the contact details ---------- */
+.banner { position: relative; overflow: hidden; border-radius: 12px; background: var(--navy) url(images/banner.jpg) center / cover; color: #fff; }
+.banner > * { position: relative; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }   /* drawn by banner.js */
+.art.ready { opacity: 1; }
+
+.intro { display: grid; grid-template-columns: 1fr 440px; gap: 24px; align-items: center; padding-left: 48px; }
+.intro img { align-self: end; justify-self: center; width: 340px; margin: 36px 0 -29px; filter: drop-shadow(0 0 28px rgb(11 21 51 / .55)); }
+.intro div { padding: 32px 0; }
+.intro p { margin-top: 10px; hyphens: manual; }
+.intro .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.button { padding: 6px 18px; font-size: 16px; border: 1px solid #fff; border-radius: 4px; background: #fff; color: var(--black); text-decoration: none; }
+.button.line { background: none; color: #fff; }
+.button:hover { background: var(--beige-pale); color: var(--black); }
+
+.contact { margin: 0 0 24px; padding: 32px 48px 36px; background: linear-gradient(90deg, var(--navy) 80%, transparent), url(images/banner.jpg) right / cover; }
+.contact h2 { margin-bottom: 20px; }
+.rights { margin: 0 0 20px; color: var(--gray-light); font-size: 13px; line-height: 1.4; text-align: center; hyphens: manual; }   /* the copyright line under the contact card */
+
+/* ---------- Sections: a heavy line between sections, a light one between papers ---------- */
+.band { padding: 56px 0 72px; }
+.band + .band { border-top: 3px solid var(--black); }
+.band > h2 { margin-bottom: 24px; }
+
+/* ---------- PhD papers: text on the left, figure on the right ---------- */
+.paper { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 56px; }
+.paper + .paper, .publications { margin-top: 56px; padding-top: 48px; border-top: 1px solid #8d8d8d; }
+.paper-text p { margin-top: 12px; }
+.paper-text .meta { margin-top: 4px; color: var(--gray); font-size: 17px; }
+@media (min-width: 981px) {   /* the figure starts level with the paragraph, whatever the length of the title */
+  .paper { grid-template-rows: auto auto auto 1fr; row-gap: 0; }
+  .paper-text { display: contents; }
+  .paper-text > * { grid-column: 1; }
+  .paper > figure { grid-area: 3 / 2 / span 2; margin-top: 12px; }
+  .paper > .matrix { margin-top: -9px; }   /* here the cards are level with the paragraph, and "Easy for AI" is above them */
+}
+.link { color: var(--blue); }
+@media (min-width: 641px) { .together { white-space: nowrap; } }   /* keeps the last words of a paragraph on one line */
+.details { display: none; }   /* the small "Hide details" button, see "Opening view" */
+figcaption { margin-top: 12px; color: var(--gray); font-size: 16px; }
+
+/* Two-by-two */
+.matrix .grid { display: grid; grid-template-columns: 24px 1fr 1fr; gap: 4px; margin-left: -28px; }   /* the side titles hang in the gap, so the cards line up with the caption */
+.col, .row { color: var(--gray); font-size: 16px; text-align: center; }
+.col:first-child { grid-column: 2; }
+.row { grid-column: 1; writing-mode: vertical-rl; transform: rotate(180deg); }
+.row + .row { grid-row: 3; }
+.matrix .grid div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 148px; padding: 34px 12px; cursor: default; }
+.matrix h4 { margin-bottom: 8px; font-weight: 600; font-size: 18px; line-height: 1.25; }
+.matrix p { font-size: 17px; line-height: 1.4; text-align: left; hyphens: manual; }
+.matrix .eg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px 12px; font-size: 19px; font-style: italic; text-align: center; text-wrap: balance; opacity: 0; }
+.strong { background: var(--blue); color: #fff; }
+.medium { background: var(--blue-mid); }
+.weak { background: var(--blue-pale); }
+.risky { background: var(--beige); }
+.matrix .flag { position: absolute; bottom: 8px; left: 12px; display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 15px; white-space: nowrap; }   /* sits below the text without moving it, so all four cards stay level */
+.flag::before { content: ""; width: 14px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15'%3E%3Cpath fill='%23161616' fill-rule='evenodd' d='M8 0l8 15H0zM7.2 5h1.6v5H7.2zm0 6h1.6v1.7H7.2z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---------- Other Publications ---------- */
+.publications ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 16px; }
+.publications li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.publications li a { text-decoration: none; }
+.publications li a:hover { text-decoration: underline; }
+.publications li span { display: block; margin-top: 2px; color: var(--gray); text-align: left; hyphens: manual; }
+.publications li .journal { color: var(--black); }
+
+/* ---------- Teaching ---------- */
+#teaching h3 { margin-top: 48px; }
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; }
+.courses > div { padding: 12px 0 16px; border: solid var(--line); border-width: 1px 0; }
+.courses p + h4 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }   /* a second programme in the same column */
+.courses p { margin-top: 8px; font-size: 17px; line-height: 1.35; text-align: left; hyphens: manual; }
+.courses span { display: block; color: var(--gray); font-size: 16px; }
+.videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; }
+.videos a { text-decoration: none; }
+.thumb { position: relative; overflow: hidden; border-radius: 6px; }
+.thumb::after { content: ""; position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2312308a' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 32px no-repeat; opacity: 0; }
+.videos strong { display: block; margin-top: 12px; font-weight: 600; line-height: 1.35; }
+.videos span { display: block; margin-top: 4px; color: var(--gray); font-size: 16px; line-height: 1.4; }
+
+/* ---------- Before the PhD, and Contact ---------- */
+.before p + p { margin-top: 12px; }
+.profiles { display: flex; flex-wrap: wrap; gap: 16px 28px; max-width: 86%; }   /* one line on a wide screen */
+.profiles a { display: flex; width: fit-content; align-items: center; gap: 10px; text-decoration: none; transform-origin: left; }   /* grows to the right, so the left edge stays put */
+.profiles a:hover { color: #fff; }
+.profiles.shown { gap: 16px 18px; max-width: none; }   /* after a click on Email: room for the full address on the same line */
+.profiles img { width: 20px; height: 20px; filter: invert(1); }
+
+/* ---------- Opening view: only the names of the PhD papers, until someone reaches or clicks them (see the end of index.html) ---------- */
+@media screen {
+  .brief { overflow-anchor: none; }
+  .brief .paper { position: relative; -webkit-tap-highlight-color: transparent; }
+  .brief .paper h3 { scroll-margin-top: 16px; }
+  .brief .paper:not(.open), .brief .paper h3, .brief .paper .meta { cursor: pointer; }   /* a click opens a paper, and a click on its title or authors closes it */
+  .brief .paper:not(.open) > figure, .brief .paper:not(.open) > .paper-text > p:not(.meta) { position: absolute; opacity: 0; pointer-events: none; }
+  .brief .paper:not(.open) + * { margin-top: 28px; padding-top: 24px; }
+  .brief .closed:not(.open) > figure, .brief .closed:not(.open) > .paper-text > p:not(.meta) { visibility: hidden; }
+  .brief .closed:not(.open) + * { margin-top: 56px; }   /* room for "Show details" */
+
+  /* "Hide details" and "Show details", in the gap above the line */
+  .brief .details { position: absolute; top: calc(100% + 8px); left: 0; display: flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; background: none; color: var(--gray-light); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; visibility: hidden; }
+  .brief :is(.open, .closed) > .details { visibility: visible; transition: opacity .25s, color .25s; }
+  .brief .unfolding > .details { opacity: 0; transition: none; }
+  .brief .details:is(:hover, :focus-visible) { color: var(--black); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .details::before { content: ""; width: 7px; height: 7px; margin: 4px 0 0 1.5px; border: solid; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); }
+  .closed:not(.open) > .details::before { margin-top: -4px; transform: rotate(225deg); }
+
+  .unfolding { clip-path: inset(0 -100vw); }          /* hides what is still below the fold, but not what comes in from the sides */
+  html:has(.unfolding) { overflow-x: clip; }
+  .held { overflow: hidden; }                         /* while the page catches a very fast scroll */
+}
+
+/* ---------- What moves when someone points at it ---------- */
+.button, .profiles a, .matrix .grid div, .matrix .grid div > *, .thumb, .thumb::after, figcaption { transition: .25s ease-out; }
+
+.button:hover { transform: scale(1.06); }
+.profiles a:hover { transform: scale(1.08); }
+.profiles.shown a:hover { transform: scale(1.04); }
+
+.matrix .grid div:hover { z-index: 1; transform: scale(1.05); box-shadow: 0 8px 28px rgb(11 21 51 / .28); }
+
+.videos a:is(:hover, :focus-visible) .thumb { transform: translateY(-4px); box-shadow: 0 10px 28px rgb(11 21 51 / .3); }
+.videos a:is(:hover, :focus-visible) .thumb::after { opacity: 1; }
+
+/* With a mouse, a card swaps its text for the example. On a touch screen it always shows both. */
+@media (hover: hover) {
+  figcaption { opacity: 0; }   /* captions show only while someone points at the figure; on touch screens they are always there */
+  figure:hover figcaption, figure:focus-visible figcaption, .grid:has(:focus-visible) + figcaption { opacity: 1; }
+  .matrix .grid div:is(:hover, :focus-visible) > * { opacity: 0; }
+  .matrix .grid div:is(:hover, :focus-visible) > .eg { opacity: 1; }
+}
+@media (hover: none) {   /* touch screens: the example is always visible, below the text */
+  .matrix .grid div { justify-content: flex-start; padding: 14px 12px; }
+  .matrix .flag { position: static; margin-top: 4px; }
+  .matrix .grid div > .eg { position: static; display: block; margin-top: 8px; padding: 0; font-size: 17px; text-align: left; text-wrap: wrap; opacity: 1; }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1060px) {   /* the full email address gets a line of its own */
+  .profiles.shown { gap: 16px 28px; }
+  .profiles.shown li:first-child { flex-basis: 100%; grid-column: 1 / -1; }
+}
+@media (max-width: 960px) {
+  .profiles { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+}
+@media (max-width: 980px) {
+  .paper { grid-template-columns: 1fr; }
+  .matrix figcaption { margin-left: 28px; }
+  .matrix .grid { margin-left: 0; }
+}
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr 300px; gap: 16px; padding-left: 28px; }
+  .intro img { width: 337px; max-width: none; margin: 36px 0 0; }
+}
+@media (max-width: 640px) {
+  body { padding: 0 16px; }
+  .bar { padding: 0 6px; }
+  .bar .name { font-size: 17px; }
+  .bar nav { gap: 12px; font-size: 15px; }
+  .intro { grid-template-columns: 1fr; gap: 0; padding: 0 20px; background-image: url(images/banner-tall.jpg); }
+  .intro div { padding: 28px 0 0; }
+  .intro img { width: 290px; margin-top: 28px; }
+  .contact { padding: 32px 20px 180px; background: linear-gradient(var(--navy) 60%, transparent), url(images/banner.jpg) left / cover; }
+  .profiles { grid-template-columns: repeat(2, auto); max-width: none; }
+  .band { padding: 40px 0 56px; }
+  .publications ol, .videos, .courses { grid-template-columns: 1fr; }
+  .courses { row-gap: 0; }
+  .courses > div:not(:last-child) { border-bottom: 0; }
+  .matrix .grid .eg { padding: 12px; }
+  .matrix h4 { min-height: 2.5em; }   /* room for two lines, so the lines below stay level */
+}
+@media (max-width: 480px) {
+  .matrix h4 { font-size: 16px; }              /* "Hard for Human," fits on one line, so the cards stay level */
+  .matrix .grid div { padding-inline: 10px; }
+  .intro p, .lead { text-align: left; }   /* large type on a narrow screen leaves gaps when justified */
+}
+@media (max-width: 380px) {   /* the narrowest phones: keep the name and the menu apart */
+  .bar { padding: 0; }
+  .bar .name { font-size: 15px; }
+  .bar nav { gap: 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } * { transition: none !important; transform: none !important; } }
