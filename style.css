@@ -87,8 +87,8 @@ h4 { font-weight: 600; font-size: 18px; line-height: 1.35; text-wrap: balance; }
 /* ---------- PhD papers: text on the left, figure on the right ---------- */
 .paper { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 56px; }
 .paper + .paper, .publications { margin-top: 56px; padding-top: 48px; border-top: 1px solid #8d8d8d; }
-.paper-text p { margin-top: 12px; }
-.paper-text .meta { margin-top: 4px; color: var(--gray); font-size: 17px; }
+.paper-text p { margin-top: 12px; font-size: 17px; }
+.paper-text .meta { margin-top: 4px; color: var(--gray); }
 @media (min-width: 981px) {   /* the figure starts level with the paragraph, whatever the length of the title */
   .paper { grid-template-rows: auto auto auto 1fr; row-gap: 0; }
   .paper-text { display: contents; }
@@ -96,26 +96,31 @@ h4 { font-weight: 600; font-size: 18px; line-height: 1.35; text-wrap: balance; }
   .paper > figure { grid-area: 3 / 2 / span 2; margin-top: 12px; }
   .paper > .matrix { margin-top: -9px; }   /* here the cards are level with the paragraph, and "Easy for AI" is above them */
 }
+@media (min-width: 981px) and (hover: hover) {   /* with a mouse, the cards also end level with the paragraph, and the caption hangs below them */
+  .paper > .matrix { grid-row: 3; position: relative; display: flex; margin-bottom: 7px; }
+  .matrix .grid { flex: 1; }
+  .matrix figcaption { position: absolute; top: 100%; left: 0; }
+}
 .link { color: var(--blue); }
 @media (min-width: 641px) { .together { white-space: nowrap; } }   /* keeps the last words of a paragraph on one line */
 .details { display: none; }   /* the small "Hide details" button, see "Opening view" */
 figcaption { margin-top: 12px; color: var(--gray); font-size: 16px; }
 
 /* Two-by-two */
-.matrix .grid { display: grid; grid-template-columns: 24px 1fr 1fr; gap: 4px; margin-left: -28px; }   /* the side titles hang in the gap, so the cards line up with the caption */
+.matrix .grid { display: grid; grid-template: auto 1fr 1fr / 24px 1fr 1fr; gap: 4px; margin-left: -28px; }   /* the side titles hang in the gap, so the cards line up with the caption */
 .col, .row { color: var(--gray); font-size: 16px; text-align: center; }
 .col:first-child { grid-column: 2; }
 .row { grid-column: 1; writing-mode: vertical-rl; transform: rotate(180deg); }
 .row + .row { grid-row: 3; }
-.matrix .grid div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 148px; padding: 34px 12px; cursor: default; }
+.matrix .grid div { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 124px; padding: 12px; cursor: default; }
 .matrix h4 { margin-bottom: 8px; font-weight: 600; font-size: 18px; line-height: 1.25; }
 .matrix p { font-size: 17px; line-height: 1.4; text-align: left; hyphens: manual; }
-.matrix .eg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px 12px; font-size: 19px; font-style: italic; text-align: center; text-wrap: balance; opacity: 0; }
+.matrix .eg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-style: italic; text-align: center; text-wrap: balance; opacity: 0; }
 .strong { background: var(--blue); color: #fff; }
 .medium { background: var(--blue-mid); }
 .weak { background: var(--blue-pale); }
 .risky { background: var(--beige); }
-.matrix .flag { position: absolute; bottom: 8px; left: 12px; display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 15px; white-space: nowrap; }   /* sits below the text without moving it, so all four cards stay level */
+.flag { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 15px; font-style: normal; white-space: nowrap; }   /* below the example */
 .flag::before { content: ""; width: 14px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15'%3E%3Cpath fill='%23161616' fill-rule='evenodd' d='M8 0l8 15H0zM7.2 5h1.6v5H7.2zm0 6h1.6v1.7H7.2z'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* ---------- Other Publications ---------- */
@@ -193,8 +198,8 @@ figcaption { margin-top: 12px; color: var(--gray); font-size: 16px; }
 }
 @media (hover: none) {   /* touch screens: the example is always visible, below the text */
   .matrix .grid div { justify-content: flex-start; padding: 14px 12px; }
-  .matrix .flag { position: static; margin-top: 4px; }
-  .matrix .grid div > .eg { position: static; display: block; margin-top: 8px; padding: 0; font-size: 17px; text-align: left; text-wrap: wrap; opacity: 1; }
+  .flag { margin-top: 4px; }
+  .matrix .grid div > .eg { position: static; display: block; margin-top: 8px; padding: 0; text-align: left; text-wrap: wrap; opacity: 1; }
 }
 
 /* ---------- Tablets and phones ---------- */
@@ -228,7 +233,6 @@ figcaption { margin-top: 12px; color: var(--gray); font-size: 16px; }
   .publications ol, .videos, .courses { grid-template-columns: 1fr; }
   .courses { row-gap: 0; }
   .courses > div:not(:last-child) { border-bottom: 0; }
-  .matrix .grid .eg { padding: 12px; }
   .matrix h4 { min-height: 2.5em; }   /* room for two lines, so the lines below stay level */
 }
 @media (max-width: 480px) {
