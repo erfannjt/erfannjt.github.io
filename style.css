@@ -47,9 +47,7 @@ h4 { font-weight: 600; font-size: 18px; line-height: 1.35; text-wrap: balance; }
 .name span { grid-area: 1 / 1; transition: opacity .4s; }   /* the name and the greeting share one spot; only one shows */
 .hello { position: relative; justify-self: start; transform-origin: left; -webkit-user-select: none; user-select: none; touch-action: manipulation; }   /* quick clicks neither select it nor zoom in */
 .hello.buzzing::after { content: "!"; }
-.hello.buzzing:lang(zh)::after { content: "！"; }
-.hello.buzzing:lang(es)::before { content: "¡"; }
-.hello:lang(fa) { direction: rtl; font-family: "Vazirmatn", sans-serif; font-size: 1.15em; font-weight: 450; }   /* Persian letters look smaller and bolder than the others at the same settings */
+.hello:lang(fa) { direction: rtl; font-family: "Vazirmatn", sans-serif; font-size: .95em; font-weight: 450; }   /* at this size it is as tall as "Bonjour" */
 .name:not(.scrolled) span:not(.hello), .name:is(.scrolled, .changing) .hello { opacity: 0; }
 .bar nav { display: flex; gap: 32px; }
 
