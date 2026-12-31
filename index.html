@@ -258,7 +258,7 @@
     <li><a href="https://orcid.org/0000-0002-9032-4206"><img src="images/icons/orcid.svg" alt="">ORCID</a></li>
   </ul>
 </footer>
-<p class="rights">© 2026 Erfan Nejati. All rights reserved, including the design of this website.</p>
+<p class="rights">© 2026 Erfan Nejati. All rights reserved. Visits are counted anonymously, without cookies.</p>
 
 <script src="banner.js"></script>
 
@@ -481,5 +481,10 @@
   }
 </script>
 
+<!-- Visitor statistics (cities, sources, CV clicks): https://cloud.umami.is. Only the live website is counted, and moving between sections is not a new visit. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4b772aa3-6645-4c1b-a74e-100056a69904" data-domains="erfannjt.github.io" data-exclude-hash="true"></script>
+<script>
+  for (const link of document.querySelectorAll('a[href="files/cv.pdf"]')) link.addEventListener("click", () => window.umami?.track("CV opened"));
+</script>
 </body>
 </html>

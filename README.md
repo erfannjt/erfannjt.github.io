@@ -13,6 +13,7 @@ A plain website: one page, one stylesheet, one script for the banners, no build 
 | What happens when someone points at a card or video | "What moves when someone points at it" in `style.css` |
 | How the PhD papers unfold, and the "Hide details" and "Show details" buttons | "Opening view" near the end of `index.html` (`unfoldAt` sets when, `glideTime` how fast the menu scrolls, `fast` and `catchTime` what happens on a very fast scroll) and in `style.css`; to switch it off, delete that script and the short one at the end of `<head>` |
 | Greetings in the top bar | the list `greetings` near the end of `index.html` |
+| Visitor statistics | see them at https://cloud.umami.is; the code is at the end of `index.html` |
 | Banner colours, and how much they move | the palette and the numbers at the top of `banner.js` |
 
 Update each September: "third-year" in the introduction and in `images/share.jpg` (the preview card for shared links), and the course list.
