@@ -105,7 +105,7 @@
   <article class="paper">
     <div class="paper-text">
       <h3>AI Co-Creation</h3>
-      <p class="meta">With Ming Hu and Yannan Jin<br>Submitted to <i>Management Science</i>, 2026</p>
+      <p class="meta">with Ming Hu and Yannan Jin<br>Submitted to <i>Management Science</i>, 2026</p>
       <p>In co-creation, a human user works with AI on a creative task, such as making a social media video that goes viral. The human thinks harder when the AI is much stronger or much weaker, and less when the two are about equal. In either case, AI can lower the chance of success. Hallucination can help: the AI fills in what the human overlooked, so human effort goes further. The chart sorts creative tasks into four environments. AI helps most when a task is hard for the human but easy for the AI, so adopting AI is a matching problem.</p>
       <p><a class="link" href="https://ssrn.com/abstract=6554898">Read the paper on SSRN</a></p>
     </div>
@@ -152,27 +152,27 @@
     <ol>
       <li>
         <a href="https://doi.org/10.1016/j.cie.2024.110507">A machine learning-based simulation metamodeling method for dynamic scheduling in smart manufacturing systems</a>
-        <span>With E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
+        <span>with E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
         <span class="journal"><i>Computers &amp; Industrial Engineering</i>, 2024</span>
       </li>
       <li>
         <a href="https://doi.org/10.1016/j.cor.2023.106508">A simulation optimization framework to solve stochastic flexible job-shop scheduling problems–Case: Semiconductor manufacturing</a>
-        <span>With E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
+        <span>with E. Ghaedy-Heidary, A. Ghasemi and S. A. Torabi</span>
         <span class="journal"><i>Computers &amp; Operations Research</i>, 2024</span>
       </li>
       <li>
         <a href="https://doi.org/10.1016/j.eswa.2023.120983">Developing a supervised learning-based simulation method as a decision support tool for rebalancing problems in bike-sharing systems</a>
-        <span>With A. Maleki, A. Aghsami and F. Jolai</span>
+        <span>with A. Maleki, A. Aghsami and F. Jolai</span>
         <span class="journal"><i>Expert Systems with Applications</i>, 2023</span>
       </li>
       <li>
         <a href="https://doi.org/10.1080/17509653.2022.2055672">A dynamic multi-objective green supply chain network design for perishable products in uncertain environments: The coffee industry</a>
-        <span>With S. A. Torabzadeh, A. Aghsami and M. Rabbani</span>
+        <span>with S. A. Torabzadeh, A. Aghsami and M. Rabbani</span>
         <span class="journal"><i title="International Journal of Management Science and Engineering Management">Internat. J. Management Sci. Engineering Management</i>, 2022</span>
       </li>
       <li>
         <a href="https://doi.org/10.1371/journal.pone.0239297">A multi-criteria decision-making approach to compare types of classroom furniture, considering anthropometric mismatches of students</a>
-        <span>With P. Khoshabi, S. F. Ahmadi, A. Chegini, A. Makui and R. Ghousi</span>
+        <span>with P. Khoshabi, S. F. Ahmadi, A. Chegini, A. Makui and R. Ghousi</span>
         <span class="journal"><i>PLOS ONE</i>, 2020</span>
       </li>
     </ol>
@@ -440,6 +440,13 @@
     });
   }
   addEventListener("load", () => setTimeout(() => page.classList.add("smooth"), 500));   // smooth scrolling only starts here, so that a refresh does not scroll down from the top
+</script>
+
+<!-- The top bar gets a shadow once the page slides underneath it -->
+<script>
+  const shade = () => document.querySelector(".bar").classList.toggle("over", scrollY > 4);
+  addEventListener("scroll", shade, { passive: true });
+  shade();
 </script>
 
 <!-- The greeting in the top bar changes language every few seconds while the banner is in view. -->

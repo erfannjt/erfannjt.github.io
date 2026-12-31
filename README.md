@@ -12,6 +12,7 @@ A plain website: one page, one stylesheet, one script for the banners, no build 
 | What search engines read | the title, the description and "For search engines" in the `<head>` of `index.html`, then `sitemap.xml` and `robots.txt` |
 | What happens when someone points at a card or video | "What moves when someone points at it" in `style.css` |
 | How the PhD papers unfold, and the "Hide details" and "Show details" buttons | "Opening view" near the end of `index.html` (`unfoldAt` sets when, `glideTime` how fast the menu scrolls, `unfold` how fast a paper appears, `fast` and `slowTime` how a very fast scroll slows down there) and in `style.css`; to switch it off, delete that script and the short one at the end of `<head>` |
+| The glass look of the top bar | `.bar::before` in `style.css` |
 | Greetings in the top bar | the list `greetings` near the end of `index.html` |
 | Visitor statistics | see them at https://cloud.umami.is; the code is at the end of `index.html` |
 | Banner colours, and how much they move | the palette and the numbers at the top of `banner.js` |
