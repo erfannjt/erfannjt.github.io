@@ -182,7 +182,7 @@
 <!-- ========== Teaching ========== -->
 <section class="band" id="teaching">
   <h2>Teaching</h2>
-  <p class="lead">I have been a teaching assistant at the University of Toronto since January 2025, in MBA, MMGT, MMA and undergraduate courses. I also run a <a href="https://www.youtube.com/@erfannjt">YouTube channel</a> on operations <span class="together">management and simulation.</span></p>
+  <p class="lead">I have been a teaching assistant in both management and engineering courses, across undergraduate, MBA, MMA and MMGT programs. I also run a <a href="https://www.youtube.com/@erfannjt">YouTube channel</a> where I explain operations management <span class="together">from basic to advanced.</span></p>
 
   <h3>Teaching Assistant</h3>
   <div class="courses">
@@ -269,9 +269,9 @@
   const unfoldAt = 0.5;   // where the title is in the window: 0 is the top edge, 1 the bottom edge
   const glideTime = { "#research": 1000, "#teaching": 1400, "#contact": 1600 };   // how long the menu takes to scroll there, in milliseconds
   const glideEasing = "cubic-bezier(.3, 0, .2, 1)";                               // starts and stops gently
-  const unfold = { duration: 400, easing: "cubic-bezier(.2, .6, .2, 1)" };        // when someone reaches or clicks a paper
+  const unfold = { duration: 700, easing: "cubic-bezier(.25, .3, .25, 1)" };      // when someone reaches or clicks a paper
   const fold = { duration: 300, easing: "cubic-bezier(.4, 0, .4, 1)" };
-  const fast = 2, catchTime = 350;   // a scroll faster than 2 pixels per millisecond is held at the papers for 350 milliseconds
+  const fast = 1.2, slowTime = 900;   // a scroll faster than 1.2 pixels per millisecond is slowed down at the papers for 900 milliseconds
   const page = document.documentElement;
   const papers = [...document.querySelectorAll(".paper")];
   const isOpen = (paper) => paper.classList.contains("open");
@@ -281,7 +281,7 @@
   };
   const clicked = new Map();   // the papers someone has clicked, and whether each should be open
   const missed = new Set();    // the papers that went by too fast to be seen
-  let moving = false, gliding = 0, goingDown = false, lastY = scrollY, lastTime = 0, startTime = 0, lastInput = -1000, soon, later;
+  let moving = false, gliding = 0, goingDown = false, lastY = scrollY, lastTime = 0, startTime = 0, lastInput = -1000, wheeled = 0, soon, later;
 
   // Remembers where the reader is and which papers are open, for a refresh or the Back button
   function remember() {
@@ -339,39 +339,49 @@
     }
   }
 
-  // Moves the page to a place while the papers in the list unfold, both with the same rhythm
-  function travel(place, list, pace, unfoldTime, arrived) {
-    const from = scrollY, clock = page.animate(null, { ...pace, fill: "forwards" });   // moves nothing, only keeps time
+  // The menu scrolls more slowly than the browser would, so that the papers can unfold on the way, with the same rhythm
+  function glide(hash) {
+    const target = document.querySelector(hash), list = waiting(), from = scrollY, pace = { duration: glideTime[hash], easing: glideEasing };
+    const clock = page.animate(null, { ...pace, fill: "forwards" });         // moves nothing, only keeps time
     const step = () => {
       const part = clock.effect.getComputedTiming().progress ?? 0;           // from 0 to 1
-      const to = Math.min(place(from), page.scrollHeight - innerHeight);     // changes while the papers unfold
-      scrollTo({ top: from + (to - from) * part, behavior: "instant" });
-      if (list.length && !moving && list[0].getBoundingClientRect().top < innerHeight * 0.9) change(list.splice(0), true, { ...pace, duration: unfoldTime });
+      const place = target.getBoundingClientRect().top + scrollY - 72;       // changes while the papers unfold; 72 leaves room for the top bar
+      scrollTo({ top: from + (Math.min(place, page.scrollHeight - innerHeight) - from) * part, behavior: "instant" });
+      if (list.length && !moving && list[0].getBoundingClientRect().top < innerHeight * 0.9) change(list.splice(0), true, { ...pace, duration: 850 });
       if (clock.playState !== "finished") gliding = requestAnimationFrame(step);
-      else { gliding = 0; clock.cancel(); arrived(); update(); }
+      else { gliding = 0; clock.cancel(); location.hash = hash; update(); }
     };
     cancelAnimationFrame(gliding);
     gliding = requestAnimationFrame(step);
   }
-  // The menu scrolls more slowly than the browser would, so that the papers can unfold on the way
-  function glide(hash) {
-    const target = document.querySelector(hash);
-    travel(() => target.getBoundingClientRect().top + scrollY - 72,          // 72 leaves room for the top bar
-      waiting(), { duration: glideTime[hash], easing: glideEasing }, 600, () => { location.hash = hash; });
-  }
-  // A very fast scroll would fly past the papers. The page catches it once, shows them quickly, and lets the rest of the scroll go on.
-  function catchScroll(list) {
-    const first = list[0];
+  // A very fast scroll would fly past the papers. Here the page keeps moving, but it brakes, rolls slowly past the papers
+  // while they unfold, and then speeds up again until it is as fast as the visitor's own scroll, which goes on from there.
+  function slowDown(list, speed) {
+    const start = performance.now(), touch = !wheeled;
+    const room = Math.max(list[0].getBoundingClientRect().top - 100, 100);   // how far the first paper can move and still be seen well
+    const braking = Math.min(1.5 * room / speed, 320), slow = 0.9 * room / slowTime;
+    let y = scrollY, last = start, own = speed;                              // own: how fast the visitor's scroll would be now
+    const step = (now) => {
+      const passed = Math.min(Math.max(now - last, 1), 50), time = now - start;
+      last = Math.max(now, last);
+      if (touch) own *= Math.exp(-passed / 500);
+      else own += (wheeled / passed - own) * (1 - Math.exp(-passed / 60));
+      wheeled = 0;
+      const brake = Math.max(1 - time / braking, 0) ** 2, again = Math.min(Math.max(time / slowTime - 0.4, 0) / 0.6, 1);
+      y += passed * (Math.min(own, slow) + Math.max(speed - slow, 0) * brake + Math.max(own - slow, 0) * again * again * (3 - 2 * again));
+      scrollTo({ top: y, behavior: "instant" });
+      if (own < 0 || (time > slowTime && (!touch || own < 0.05))) stopGliding();
+      else gliding = requestAnimationFrame(step);
+    };
     page.classList.add("held");
-    travel((from) => {
-      const top = first.getBoundingClientRect().top + scrollY;
-      return Math.max(top - innerHeight / 4, Math.min(from, top - 80));      // the first of them near the top of the window
-    }, list, { ...unfold, duration: catchTime }, catchTime - 50, () => page.classList.remove("held"));
+    change(list, true, unfold);
+    gliding = requestAnimationFrame(step);
   }
   function stopGliding() {
-    if (!gliding || page.classList.contains("held")) return;
+    if (!gliding) return;
     cancelAnimationFrame(gliding);
     gliding = 0;
+    page.classList.remove("held");
     update();
   }
   function openAll(list = papers) {
@@ -395,8 +405,8 @@
       lastTime = now;
       const byHand = now - lastInput < 1000;   // with a wheel, trackpad or finger; the End key and the scrollbar are left alone
       if (speed > fast && byHand && !moving && !gliding) {
-        const near = waiting().filter((paper) => Math.abs(paper.getBoundingClientRect().top - innerHeight * 0.4) < innerHeight * 0.6);
-        if (near.length) return catchScroll(near);
+        const near = waiting().filter((paper) => Math.abs(paper.getBoundingClientRect().top - innerHeight * 0.4) < innerHeight * 0.5);
+        if (near.length) return slowDown(near, speed);
       }
       clearTimeout(soon);
       if (now - startTime > 100) update();
@@ -414,7 +424,10 @@
       event.preventDefault();
       glide(link);
     }, true);
-    addEventListener("wheel", (event) => { if (Math.abs(event.deltaY) > 4) stopGliding(); }, { passive: true });   // the visitor takes over
+    addEventListener("wheel", (event) => {
+      wheeled += event.deltaY;
+      if (Math.abs(event.deltaY) > 4 && !page.classList.contains("held")) stopGliding();   // the visitor takes over
+    }, { passive: true });
     for (const type of ["touchstart", "pointerdown", "keydown"]) addEventListener(type, stopGliding, { passive: true });
     for (const paper of papers) paper.addEventListener("click", (event) => {   // on the paper itself: phones ignore taps on plain text otherwise
       const button = event.target.closest(".details");
